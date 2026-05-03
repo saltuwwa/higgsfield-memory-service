@@ -1,0 +1,81 @@
+{
+  "scenarios": [
+    {
+      "name": "employment_evolution",
+      "user_id": "fixture-alicia",
+      "session_id": "fixture-s-alicia-1",
+      "turns": [
+        {
+          "session_id": "fixture-s-alicia-1",
+          "timestamp": "2025-03-01T12:00:00Z",
+          "messages": [
+            {
+              "role": "user",
+              "content": "I work at Stripe as an engineer."
+            },
+            {
+              "role": "assistant",
+              "content": "Nice, Stripe has a strong payments stack."
+            }
+          ]
+        },
+        {
+          "session_id": "fixture-s-alicia-2",
+          "timestamp": "2025-03-10T12:00:00Z",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Just joined Notion as a PM — leaving Stripe."
+            },
+            {
+              "role": "assistant",
+              "content": "Congrats on the move!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bob_pet_and_city",
+      "user_id": "fixture-bob",
+      "session_id": "fixture-s-bob-1",
+      "turns": [
+        {
+          "session_id": "fixture-s-bob-1",
+          "timestamp": "2025-03-15T10:30:00Z",
+          "messages": [
+            {
+              "role": "user",
+              "content": "I just moved to Berlin from NYC last month. Walking Biscuit every morning — he's a golden retriever."
+            },
+            {
+              "role": "assistant",
+              "content": "Berlin is great for dog walks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "carol_preferences",
+      "user_id": "fixture-carol",
+      "session_id": "fixture-s-carol-1",
+      "turns": [
+        {
+          "session_id": "fixture-s-carol-1",
+          "timestamp": "2025-02-01T09:00:00Z",
+          "messages": [
+            {
+              "role": "user",
+              "content": "I'm vegetarian and allergic to shellfish. Please keep answers concise."
+            },
+            {
+              "role": "assistant",
+              "content": "Got it — I'll keep replies short."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

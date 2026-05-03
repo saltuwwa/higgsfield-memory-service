@@ -1,0 +1,26 @@
+{
+  "top_k": 10,
+  "probes": [
+    {
+      "user_id": "tl-employ",
+      "session_id": "tl-e-2",
+      "query": "Who employs this user as a scientist?",
+      "match_any": ["Nebula", "nebula"],
+      "description": "Search — current job surfaces"
+    },
+    {
+      "user_id": "tl-pet",
+      "session_id": "tl-pet-s1",
+      "query": "evening dog walks city",
+      "match_any": ["Munich", "munich", "Coco", "beagle"],
+      "description": "Search — implicit habit + geography"
+    },
+    {
+      "user_id": "tl-dog",
+      "session_id": "tl-dog-s2",
+      "query": "pet name after correction",
+      "match_any": ["Storm", "storm"],
+      "description": "Search — superseded name should lose or rank below Storm"
+    }
+  ]
+}

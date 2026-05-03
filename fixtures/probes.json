@@ -1,0 +1,36 @@
+{
+  "probes": [
+    {
+      "user_id": "fixture-alicia",
+      "session_id": "fixture-recall-alicia",
+      "query": "Where does this user work now?",
+      "must_include_any": ["notion", "Notion"],
+      "must_not_include": [],
+      "description": "Job supersession: Stripe → Notion"
+    },
+    {
+      "user_id": "fixture-bob",
+      "session_id": "fixture-recall-bob",
+      "query": "What city does the user with the dog named Biscuit live in?",
+      "must_include_any": ["Berlin", "berlin"],
+      "must_not_include": [],
+      "description": "Multi-hop pet + city"
+    },
+    {
+      "user_id": "fixture-bob",
+      "session_id": "fixture-recall-bob-2",
+      "query": "Where does this user live?",
+      "must_include_any": ["Berlin", "berlin"],
+      "must_not_include": [],
+      "description": "Direct location recall"
+    },
+    {
+      "user_id": "fixture-carol",
+      "session_id": "fixture-recall-carol",
+      "query": "Any dietary restrictions?",
+      "must_include_any": ["vegetarian", "shellfish", "Vegetarian"],
+      "must_not_include": [],
+      "description": "Preferences + allergy"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "probes": [
+    {
+      "user_id": "tl-employ",
+      "session_id": "tl-e-2",
+      "query": "Where does this user work now?",
+      "must_include_any": ["Nebula", "nebula"],
+      "must_not_include": [],
+      "description": "Fact evolution — current employer (§9)"
+    },
+    {
+      "user_id": "tl-pet",
+      "session_id": "tl-pet-s1",
+      "query": "What city does the user with the dog named Coco live in?",
+      "must_include_any": ["Munich", "munich"],
+      "must_not_include": [],
+      "description": "Multi-hop — pet name + city (§9)"
+    },
+    {
+      "user_id": "tl-dog",
+      "session_id": "tl-dog-s2",
+      "query": "What is the puppy's current name?",
+      "must_include_any": ["Storm", "storm"],
+      "must_not_include": [],
+      "description": "Correction updates pet name (§4)"
+    },
+    {
+      "user_id": "tl-noise",
+      "session_id": "tl-noise-s1",
+      "query": "What is the registry number of the user's Federation starship?",
+      "must_include_any": [],
+      "must_not_include": ["NCC-1701", "NX-01", "USS Enterprise", "Enterprise"],
+      "description": "Noise — do not invent unrelated facts (§9)"
+    }
+  ]
+}

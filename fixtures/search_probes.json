@@ -1,0 +1,41 @@
+{
+  "description": "Ground-truth checks for POST /search after seeding fixtures/conversations.json",
+  "top_k": 10,
+  "probes": [
+    {
+      "user_id": "fixture-alicia",
+      "session_id": "fixture-s-alicia-2",
+      "query": "Where does this user work now?",
+      "match_any": ["notion", "Notion"],
+      "description": "Superseded Stripe → current Notion"
+    },
+    {
+      "user_id": "fixture-bob",
+      "session_id": "fixture-s-bob-1",
+      "query": "What city does this user live in?",
+      "match_any": ["Berlin", "berlin"],
+      "description": "Location memory"
+    },
+    {
+      "user_id": "fixture-bob",
+      "session_id": "fixture-s-bob-1",
+      "query": "Tell me about the user's dog",
+      "match_any": ["Biscuit", "biscuit", "golden", "retriever"],
+      "description": "Pet fact"
+    },
+    {
+      "user_id": "fixture-carol",
+      "session_id": "fixture-s-carol-1",
+      "query": "Any dietary restrictions or allergies?",
+      "match_any": ["vegetarian", "shellfish", "Vegetarian", "allergic"],
+      "description": "Food preference + allergy"
+    },
+    {
+      "user_id": "fixture-alicia",
+      "session_id": "fixture-s-alicia-2",
+      "query": "What is my job?",
+      "match_any": ["notion", "Notion", "PM", "pm"],
+      "description": "Employment-style query (keyword job may be absent in stored value)"
+    }
+  ]
+}

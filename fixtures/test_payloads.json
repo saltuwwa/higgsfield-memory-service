@@ -1,0 +1,188 @@
+{
+  "description": "Готовые тела запросов для /docs или curl. После прогона можно DELETE /users/{id}.",
+
+  "post_turns": [
+    {
+      "label": "smoke_berlin — как в ТЗ Higgsfield",
+      "body": {
+        "session_id": "sess-smoke-1",
+        "user_id": "user-smoke",
+        "messages": [
+          {
+            "role": "user",
+            "content": "I just moved to Berlin from NYC last month. Loving it so far."
+          },
+          {
+            "role": "assistant",
+            "content": "That sounds exciting! Berlin is a great city. How are you settling in?"
+          }
+        ],
+        "timestamp": "2025-03-15T10:30:00Z",
+        "metadata": {}
+      }
+    },
+    {
+      "label": "mira_multi_facts — много фактов одним turn",
+      "body": {
+        "session_id": "sess-demo-a",
+        "user_id": "user-demo-a",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hi, I'm Mira. I'm a product designer at Figma. I'm severely allergic to peanuts. Please keep answers short. I have a corgi named Pixel."
+          },
+          {
+            "role": "assistant",
+            "content": "Nice to meet you Mira — I'll keep replies concise."
+          }
+        ],
+        "timestamp": "2025-04-01T09:00:00Z",
+        "metadata": {}
+      }
+    },
+    {
+      "label": "mira_job_change — supersession работы",
+      "body": {
+        "session_id": "sess-demo-a-2",
+        "user_id": "user-demo-a",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Update: I left Figma and joined Notion as a PM last week."
+          },
+          {
+            "role": "assistant",
+            "content": "Congrats on the new role at Notion!"
+          }
+        ],
+        "timestamp": "2025-04-10T12:00:00Z",
+        "metadata": {}
+      }
+    },
+    {
+      "label": "user_b_paris — второй пользователь (изоляция)",
+      "body": {
+        "session_id": "sess-demo-b",
+        "user_id": "user-demo-b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "I'm Leo, I live in Paris and work in climate tech."
+          },
+          {
+            "role": "assistant",
+            "content": "Paris is a beautiful city."
+          }
+        ],
+        "timestamp": "2025-04-02T15:00:00Z",
+        "metadata": {}
+      }
+    },
+    {
+      "label": "alex_multihop — город + кот одним сообщением",
+      "body": {
+        "session_id": "sess-multihop",
+        "user_id": "user-alex",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Alex here — I live in Hamburg with my cat Lumo."
+          },
+          {
+            "role": "assistant",
+            "content": "Hamburg is lovely."
+          }
+        ],
+        "timestamp": "2025-04-03T11:00:00Z",
+        "metadata": {}
+      }
+    }
+  ],
+
+  "post_recall": [
+    {
+      "label": "berlin_smoke — другая session_id, тот же user-smoke",
+      "body": {
+        "query": "Where does this user live?",
+        "session_id": "sess-smoke-2",
+        "user_id": "user-smoke",
+        "max_tokens": 512
+      }
+    },
+    {
+      "label": "mira_job_current",
+      "body": {
+        "query": "Where does Mira work now?",
+        "session_id": "sess-recall-a",
+        "user_id": "user-demo-a",
+        "max_tokens": 512
+      }
+    },
+    {
+      "label": "alex_multihop_question",
+      "body": {
+        "query": "What city does the owner of the cat named Lumo live in?",
+        "session_id": "sess-recall-alex",
+        "user_id": "user-alex",
+        "max_tokens": 512
+      }
+    },
+    {
+      "label": "noise_unrelated_topic",
+      "body": {
+        "query": "What is the best recipe for borscht?",
+        "session_id": "sess-noise",
+        "user_id": "user-demo-a",
+        "max_tokens": 256
+      }
+    }
+  ],
+
+  "post_search": [
+    {
+      "label": "search_mira_notion",
+      "body": {
+        "query": "Notion PM designer",
+        "session_id": "sess-search-1",
+        "user_id": "user-demo-a",
+        "limit": 10
+      }
+    },
+    {
+      "label": "search_leo_paris",
+      "body": {
+        "query": "Where does Leo live?",
+        "session_id": "sess-search-b",
+        "user_id": "user-demo-b",
+        "limit": 10
+      }
+    }
+  ],
+
+  "get_endpoints": [
+    {
+      "label": "все последние памяти (лента)",
+      "method": "GET",
+      "path": "/memories?limit=100"
+    },
+    {
+      "label": "только user-demo-a",
+      "method": "GET",
+      "path": "/memories?user_id=user-demo-a&limit=50"
+    },
+    {
+      "label": "классический контракт",
+      "method": "GET",
+      "path": "/users/user-smoke/memories"
+    }
+  ],
+
+  "delete_cleanup_order": [
+    "DELETE /sessions/sess-smoke-1",
+    "DELETE /sessions/sess-demo-a",
+    "DELETE /users/user-smoke",
+    "DELETE /users/user-demo-a",
+    "DELETE /users/user-demo-b",
+    "DELETE /users/user-alex"
+  ]
+}

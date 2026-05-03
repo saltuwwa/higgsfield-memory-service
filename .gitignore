@@ -1,0 +1,24 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# venv (local)
+venv/
+.venv/
+
+# Test / coverage outputs (do not ignore tests/*.py — those stay in git)
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+pytestdebug.log
+junit.xml
